@@ -63,8 +63,47 @@
   // RSVP submit
   const rsvpForm=$('#rsvpForm'); if(rsvpForm) rsvpForm.addEventListener('submit',e=>{e.preventDefault(); const form=new FormData(e.target); const payload=Object.fromEntries(form.entries()); fetch('/api/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(()=>{alert('전송되었습니다'); const closeBtn=e.target.querySelector('.modal-close'); if(closeBtn) closeModal(closeBtn)})})
 
-  // Share / copy link
-  const copyBtn=$('#copyLink'); if(copyBtn) copyBtn.addEventListener('click',()=>{navigator.clipboard.writeText(location.href).then(()=>alert('링크가 복사되었습니다'))})
+  // Kakao share integration + fallback
+  const shareBtn=$('#shareKakao'); if(shareBtn){
+    shareBtn.addEventListener('click',()=>{
+      // try to init Kakao with meta tag key
+      try{
+        const meta=document.querySelector('meta[name="kakao-app-key"]'); const key=meta?meta.content:null;
+        if(window.Kakao && key && !window.Kakao.isInitialized()){window.Kakao.init(key)}
+        if(window.Kakao && window.Kakao.isInitialized()){
+          window.Kakao.Link.sendDefault({
+            objectType: 'feed',
+            content: {
+              title: document.title || '청첩장',
+              description: document.querySelector('meta[name="description"]')?document.querySelector('meta[name="description"]').content : '초대합니다',
+              imageUrl: location.origin + '/assets/hero.svg',
+              link: { mobileWebUrl: location.href, webUrl: location.href }
+            }
+          })
+        } else {
+          // fallback: open share via navigator.share or copy link
+          if(navigator.share){navigator.share({title:document.title, text:'청첩장입니다', url:location.href}).catch(()=>{navigator.clipboard.writeText(location.href).then(()=>alert('링크가 복사되었습니다'))})}
+          else{navigator.clipboard.writeText(location.href).then(()=>alert('Kakao SDK가 설정되어 있지 않아 링크를 복사했습니다. README를 확인해 주세요.'))}
+        }
+      }catch(err){console.error(err); alert('공유 실패: 콘솔을 확인하세요')}
+    })
+  }
+
+  // Nav / 길찾기: opens Kakao Map / Naver Map search links
+  const navBtn=$('#navLink'); if(navBtn){
+    navBtn.addEventListener('click',(e)=>{
+      e.preventDefault(); const mapArea=navBtn.closest('.map-area'); const addr=mapArea?mapArea.dataset.address: null; if(!addr){alert('주소가 설정되어 있지 않습니다.'); return}
+      const kakaoUrl = 'https://map.kakao.com/link/search/' + encodeURIComponent(addr);
+      const naverUrl = 'https://map.naver.com/v5/search/' + encodeURIComponent(addr);
+      // open a small chooser modal
+      const chooser=document.createElement('div'); chooser.className='modal'; chooser.style.display='flex'; chooser.innerHTML=`<div class="modal-inner" style="max-width:360px"><button class="modal-close">✕</button><h3>길찾기 선택</h3><p>원하시는 지도로 열기:</p><p><a class="btn" href="${kakaoUrl}" target="_blank">카카오맵으로 열기</a> <a class="btn" href="${naverUrl}" target="_blank">네이버지도으로 열기</a></p></div>`;
+      document.body.appendChild(chooser);
+      chooser.querySelector('.modal-close').addEventListener('click',()=>{chooser.remove()});
+    })
+  }
+
+  // Share / copy link (footer)
+  const copyFooter=document.getElementById('copyLink'); if(copyFooter) copyFooter.addEventListener('click',()=>{navigator.clipboard.writeText(location.href).then(()=>alert('링크가 복사되었습니다'))})
 
   // simple smooth scroll for anchors
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href'); if(id.length>1){e.preventDefault(); document.querySelector(id).scrollIntoView({behavior:'smooth'})}}))

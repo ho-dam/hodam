@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Kakao App Key (replace YOUR_KAKAO_APP_KEY with your actual JS key) -->
+  <meta name="kakao-app-key" content="YOUR_KAKAO_APP_KEY">
 </head>
 <body data-wedding-date="<몇년>-<몇달>-<며칠>T<몇시>:00:00">
   <div class="page">
@@ -116,7 +118,7 @@
     <!-- Directions -->
     <section id="directions" class="section">
       <h2>오시는 길</h2>
-      <div class="map-area">
+      <div class="map-area" data-address="&lt;식장 주소&gt;">
         <!-- Embedded Kakao Map placeholder -->
         <div class="map-placeholder">Kakao Map embed 영역 (iframe 또는 script)</div>
         <p class="address">주소: &lt;식장 주소&gt;</p>
@@ -211,11 +213,13 @@
     <!-- Footer -->
     <footer class="footer">
       <button id="shareKakao" class="btn">카카오톡 공유</button>
-      <button id="copyLink" class="btn">링크 복사</button>
+      <button id="copyLink" class="btn" id="copyLink">링크 복사</button>
     </footer>
 
   </div>
 
+  <!-- Kakao SDK (optional) -->
+  <script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
