@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>모바일 청첩장</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-wedding-date="<몇년>-<몇달>-<며칠>T<몇시>:00:00">
+  <div class="page">
+    <!-- Hero Section -->
+    <section id="hero" class="section hero">
+      <img src="assets/hero.svg" alt="Hero" class="hero-image" />
+      <div class="scroll-indicator" aria-hidden>
+        <div class="chev"></div>
+      </div>
+    </section>
+
+    <div class="star-sep">★</div>
+
+    <!-- Invite Card -->
+    <section id="invite" class="section card-section">
+      <div class="invite-card">
+        <div class="family-line">
+          <div>&lt;신랑아버지&gt;·&lt;신랑어머니&gt;의 장남 <strong>&lt;신랑이름&gt;</strong></div>
+          <div>&lt;신부아버지&gt;·&lt;신부어머니&gt;의 장녀 <strong>&lt;신부이름&gt;</strong></div>
+        </div>
+        <div class="message">
+          <p>오랜 시간 걸음 지키며<br/>서로의 하루가 되어주었습니다.</p>
+          <p>이제 부부라는 이름으로<br/>같은 방향을 걸어가려 합니다.</p>
+          <p>이 뜻깊은 시작의 자리에<br/>소중한 분들을 정중히 초대합니다.</p>
+          <p class="sign">&lt;신랑이름&gt;·&lt;신부이름&gt; 드림</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="star-sep">★</div>
+
+    <!-- Contacts -->
+    <section id="contacts" class="section">
+      <h2>연락처</h2>
+      <div class="contact-grid">
+        <div class="contact-column">
+          <h3>신랑측</h3>
+          <div class="contact-item">
+            <div class="relation">신랑</div>
+            <div class="name">&lt;신랑 이름&gt;</div>
+            <div class="actions">
+              <a class="btn" href="tel:+820100000000">전화</a>
+              <a class="btn" href="sms:+820100000000">문자</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-column">
+          <h3>신부측</h3>
+          <div class="contact-item">
+            <div class="relation">신부</div>
+            <div class="name">&lt;신부 이름&gt;</div>
+            <div class="actions">
+              <a class="btn" href="tel:+820100000001">전화</a>
+              <a class="btn" href="sms:+820100000001">문자</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button id="contactModalOpen" class="btn primary">연락하기</button>
+
+      <div id="contactModal" class="modal">
+        <div class="modal-inner">
+          <button class="modal-close">✕</button>
+          <h3>연락처</h3>
+          <p class="lime-dots">라임 도트 장식</p>
+          <div class="modal-columns">
+            <div>
+              <strong>신랑측</strong>
+              <p>신랑: &lt;신랑 이름&gt;<br/>전화: <a href="tel:+820100000000">010-0000-0000</a></p>
+            </div>
+            <div>
+              <strong>신부측</strong>
+              <p>신부: &lt;신부 이름&gt;<br/>전화: <a href="tel:+820100000001">010-0000-0001</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="star-sep">★</div>
+
+    <!-- Photo Gallery -->
+    <section id="gallery" class="section">
+      <h2>포토 갤러리</h2>
+      <div class="carousel" id="galleryCarousel">
+        <div class="slide"><img src="assets/gallery1.svg" alt="gallery1"></div>
+        <div class="slide"><img src="assets/gallery2.svg" alt="gallery2"></div>
+        <div class="slide"><img src="assets/gallery3.svg" alt="gallery3"></div>
+      </div>
+    </section>
+
+    <div class="star-sep">★</div>
+
+    <!-- Date & Countdown -->
+    <section id="date" class="section">
+      <h2>날짜 & 카운트다운</h2>
+      <div class="countdown">
+        <div id="countdownText">&lt;신랑이름&gt; ❤️ &lt;신부이름&gt;의 결혼식이 <span id="days">--</span>일 남았습니다</div>
+        <div id="countdownClock" class="clock">--:--:--</div>
+      </div>
+      <div id="calendar" class="calendar"></div>
+    </section>
+
+    <div class="star-sep">★</div>
+
+    <!-- Directions -->
+    <section id="directions" class="section">
+      <h2>오시는 길</h2>
+      <div class="map-area">
+        <!-- Embedded Kakao Map placeholder -->
+        <div class="map-placeholder">Kakao Map embed 영역 (iframe 또는 script)</div>
+        <p class="address">주소: &lt;식장 주소&gt;</p>
+        <a class="btn primary" href="#" id="navLink">길찾기</a>
+        <p class="additional">주차: &lt;주차 안내&gt;<br/>대중교통: &lt;대중교통 안내&gt;</p>
+      </div>
+    </section>
+
+    <div class="star-sep">★</div>
+
+    <!-- Venue Info -->
+    <section id="venue" class="section">
+      <h2>예식장 안내</h2>
+      <div class="venue-cards">
+        <div class="venue-card white">
+          <img src="assets/안내1.svg" alt="안내1">
+          <p><strong>안내 1:</strong> &lt;안내1 내용&gt;</p>
+        </div>
+        <div class="venue-card white">
+          <img src="assets/안내2.svg" alt="안내2">
+          <p><strong>안내 2:</strong> &lt;안내2 내용&gt;</p>
+        </div>
+        <div class="venue-card white">
+          <img src="assets/안내3.svg" alt="안내3">
+          <p><strong>안내 3:</strong> &lt;안내3 내용&gt;</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="star-sep">★</div>
+
+    <!-- Bank Info -->
+    <section id="bank" class="section">
+      <h2>축의금 계좌</h2>
+      <div class="accordion">
+        <button class="acc-item">신랑측 계좌 <span class="copy" data-acc="&lt;계좌 정보 신랑&gt;">복사</span></button>
+        <div class="acc-panel">&lt;계좌 정보 신랑&gt;</div>
+        <button class="acc-item">신부측 계좌 <span class="copy" data-acc="&lt;계좌 정보 신부&gt;">복사</span></button>
+        <div class="acc-panel">&lt;계좌 정보 신부&gt;</div>
+      </div>
+    </section>
+
+    <div class="star-sep">★</div>
+
+    <!-- RSVP -->
+    <section id="rsvp" class="section">
+      <h2>참석 여부</h2>
+      <button id="rsvpOpen" class="btn primary">참석 의사 전달하기</button>
+
+      <div id="rsvpModal" class="modal bottom">
+        <div class="modal-inner">
+          <button class="modal-close">✕</button>
+          <h3>참석 여부</h3>
+          <form id="rsvpForm">
+            <div class="toggle-group">
+              <button type="button" class="toggle selected" data-side="bride">신부측</button>
+              <button type="button" class="toggle" data-side="groom">신랑측</button>
+            </div>
+            <div class="radio-group">
+              <label><input type="radio" name="attendance" value="yes"> 참석</label>
+              <label><input type="radio" name="attendance" value="no"> 불참</label>
+            </div>
+            <input name="guest_count" placeholder="본인 포함 총 참석인원" />
+            <input name="companions" placeholder="함께 오시는 분 성함" />
+            <div class="radio-group">
+              <label><input type="radio" name="meal" value="yes"> 예정</label>
+              <label><input type="radio" name="meal" value="no"> 안함</label>
+              <label><input type="radio" name="meal" value="unknown"> 미정</label>
+            </div>
+            <label><input type="checkbox" id="hideToday"> 오늘 하루 보지 않기</label>
+            <button type="submit" class="btn primary">참석 의사 전달하기</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="star-sep">★</div>
+
+    <!-- Guestbook -->
+    <section id="guestbook" class="section">
+      <h2>축하 메시지</h2>
+      <form id="guestbookForm">
+        <input name="author" placeholder="이름" required />
+        <textarea name="content" placeholder="메시지" required></textarea>
+        <button type="submit" class="btn">전송</button>
+      </form>
+      <div id="guestbookGrid" class="masonry"></div>
+    </section>
+
+    <div class="star-sep">★</div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <button id="shareKakao" class="btn">카카오톡 공유</button>
+      <button id="copyLink" class="btn">링크 복사</button>
+    </footer>
+
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

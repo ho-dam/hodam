@@ -1,0 +1,49 @@
+/* styles.css */
+:root{
+  --bg:#474a37;
+  --accent:#d8e592;
+  --width:480px;
+  --shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:'Noto Sans KR', 'Gowun Batang', serif;background:var(--bg);color:#fff;-webkit-font-smoothing:antialiased}
+body{display:flex;align-items:flex-start;justify-content:center;padding:24px 16px}
+.page{width:var(--width);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.section{padding:20px}
+/* dot background */
+.page::before{content:"";position:absolute;pointer-events:none;top:0;left:50%;transform:translateX(-50%);width:var(--width);height:100%;background-image:radial-gradient(circle at 1px 1px, rgba(216,229,146,0.08) 1px, transparent 1px);background-size:18px 18px;mix-blend-mode:overlay;border-radius:12px}
+.hero{position:relative;height:320px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.hero-image{width:100%;height:100%;object-fit:cover;display:block}
+.scroll-indicator{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:28px;height:48px;border-radius:14px;border:2px solid rgba(255,255,255,0.6);display:flex;align-items:flex-start;justify-content:center;padding-top:6px}
+.scroll-indicator .chev{width:8px;height:8px;border-bottom:2px solid rgba(255,255,255,0.8);border-right:2px solid rgba(255,255,255,0.8);transform:rotate(45deg);animation:down 1.6s infinite}
+@keyframes down{0%{transform:translateY(-2px) rotate(45deg)}50%{transform:translateY(6px) rotate(45deg)}100%{transform:translateY(-2px) rotate(45deg)}}
+.star-sep{text-align:center;color:var(--accent);font-size:18px;line-height:1;padding:8px 0}
+.card-section .invite-card{background:transparent;border-radius:10px;padding:18px;text-align:center}
+.invite-card .message{background:rgba(255,255,255,0.04);padding:14px;border-radius:8px}
+.invite-card .sign{margin-top:10px;font-weight:700}
+h2{margin:0 0 12px 0;font-size:18px}
+.btn{display:inline-block;background:rgba(255,255,255,0.06);color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;margin:6px 4px;border:1px solid rgba(255,255,255,0.04)}
+.btn.primary{background:var(--accent);color:#222}
+.contact-grid{display:flex;gap:12px}
+.contact-column{flex:1}
+.contact-item{background:rgba(0,0,0,0.12);padding:10px;border-radius:8px}
+.modal{position:fixed;left:0;right:0;top:0;bottom:0;display:none;align-items:flex-end;justify-content:center;background:linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6));padding:20px}
+.modal .modal-inner{background:var(--bg);width:100%;max-width:460px;border-radius:12px;padding:16px;position:relative}
+.modal .modal-close{position:absolute;right:12px;top:12px;background:none;border:0;color:var(--accent);font-size:18px}
+.modal.bottom{align-items:flex-end}
+.carousel{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px}
+.carousel .slide{min-width:360px;border-radius:10px;overflow:hidden;flex:0 0 auto}
+.carousel img{width:100%;height:220px;object-fit:cover}
+.countdown{background:rgba(0,0,0,0.06);padding:12px;border-radius:8px}
+.clock{font-weight:700;margin-top:6px}
+.map-placeholder{height:180px;background:rgba(0,0,0,0.12);display:flex;align-items:center;justify-content:center;border-radius:8px}
+.venue-cards{display:flex;gap:8px;flex-direction:column}
+.venue-card.white{background:#fff;color:#222;padding:8px;border-radius:8px}
+.venue-card img{width:100%;height:120px;object-fit:cover;border-radius:6px}
+.accordion .acc-item{width:100%;text-align:left;padding:10px;background:rgba(255,255,255,0.02);border:0;color:#fff;border-radius:8px;margin-top:6px}
+.acc-panel{display:none;padding:8px;background:rgba(255,255,255,0.03);border-radius:8px}
+.masonry{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.masonry .note{background:#fff;padding:10px;color:#222;border-radius:8px;transform:rotate(-2deg)}
+.footer{display:flex;gap:8px;padding:12px;justify-content:center}
+/* small screens behavior */
+@media (max-width:520px){body{padding:10px} .page{width:100%;max-width:480px}}
